@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nauman Khalid — Business & Data Analyst</title>
+<meta name="description" content="Nauman Khalid — Business & Data Analyst. Power BI, SQL, Excel, Python. Mississauga, ON.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF6;
+    --cell:#F1F0E9;
+    --ink:#1C1E1B;
+    --muted:#6B6E63;
+    --grid:#D9D7CC;
+    --green:#1D6E46;
+    --green-dim:#E4EEE7;
+    --amber:#D99A2B;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'IBM Plex Sans', ui-sans-serif, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--amber); color:var(--ink);}
+
+  /* ---------- Formula bar (signature element) ---------- */
+  .fxbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:stretch;
+    background:var(--bg);
+    border-bottom:1px solid var(--grid);
+    font-family:var(--mono);
+    font-size:12.5px;
+    height:38px;
+  }
+  .fx-cellref{
+    width:64px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    border-right:1px solid var(--grid);
+    color:var(--green); font-weight:600;
+    background:var(--green-dim);
+  }
+  .fx-fx{
+    width:34px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    border-right:1px solid var(--grid);
+    color:var(--muted); font-style:italic;
+  }
+  .fx-content{
+    flex:1; display:flex; align-items:center; padding:0 14px;
+    color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .fx-nav{
+    display:flex; align-items:stretch; flex:none;
+  }
+  .fx-nav a{
+    display:flex; align-items:center; padding:0 14px;
+    text-decoration:none; color:var(--muted);
+    border-left:1px solid var(--grid);
+    font-size:12px; letter-spacing:.03em;
+  }
+  .fx-nav a:hover, .fx-nav a:focus-visible{ color:var(--ink); background:var(--cell); }
+  @media (max-width:760px){
+    .fx-nav{display:none;}
+  }
+
+  /* ---------- Layout helpers ---------- */
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+  section{border-bottom:1px solid var(--grid); position:relative;}
+  .cellmark{
+    position:absolute; top:22px; left:0;
+    font-family:var(--mono); font-size:11px; color:var(--green);
+    background:var(--green-dim); padding:2px 7px; border-radius:2px;
+    font-weight:600; letter-spacing:.04em;
+  }
+  @media (max-width:640px){ .cellmark{ position:static; display:inline-block; margin-bottom:14px;} }
+
+  h1,h2,h3{font-family:var(--mono); font-weight:600; margin:0; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.08em; text-transform:uppercase; margin:0 0 10px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 72px;}
+  .hero .wrap{position:relative;}
+  .hero h1{font-size:clamp(34px,6vw,54px); line-height:1.05;}
+  .hero .role{
+    font-family:var(--mono); font-size:clamp(15px,2.2vw,19px); color:var(--green);
+    margin:14px 0 20px;
+  }
+  .hero p{max-width:56ch; color:var(--ink); font-size:16px;}
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 30px;
+    font-family:var(--mono); font-size:12.5px;
+  }
+  .tag{
+    border:1px solid var(--grid); padding:5px 10px; border-radius:3px; color:var(--muted);
+    background:var(--cell);
+  }
+  .tag.live{color:var(--green); border-color:var(--green); background:var(--green-dim);}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    font-family:var(--mono); font-size:13.5px; text-decoration:none;
+    padding:11px 18px; border-radius:3px; border:1px solid var(--ink);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn.primary{background:var(--ink); color:var(--bg);}
+  .btn.primary:hover{background:var(--green); border-color:var(--green);}
+  .btn.ghost{border-color:var(--grid); color:var(--ink);}
+  .btn.ghost:hover{border-color:var(--ink);}
+  .btn:focus-visible{outline:2px solid var(--green); outline-offset:2px;}
+
+  /* ---------- About ---------- */
+  .about{padding:72px 0;}
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about p{color:var(--ink); max-width:62ch;}
+  .statlist{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--grid); border:1px solid var(--grid); font-family:var(--mono); font-size:13px;}
+  .statlist div{background:var(--bg); padding:14px 16px;}
+  .statlist .k{color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px;}
+
+  /* ---------- Experience ---------- */
+  .exp{padding:72px 0;}
+  .exprow{
+    display:grid; grid-template-columns:230px 1fr; gap:24px;
+    padding:28px 0; border-top:1px solid var(--grid);
+  }
+  .exp .exprow:last-child{padding-bottom:0;}
+  @media (max-width:700px){ .exprow{grid-template-columns:1fr; gap:8px;} }
+  .exp-org{font-family:var(--mono); font-weight:600; font-size:16px;}
+  .exp-role{color:var(--green); font-family:var(--mono); font-size:13px; margin-top:4px;}
+  .exp-meta{color:var(--muted); font-family:var(--mono); font-size:12px; margin-top:8px;}
+  .exp-bullets{margin:0; padding-left:18px; color:var(--ink);}
+  .exp-bullets li{margin-bottom:8px;}
+  .exp-bullets li:last-child{margin-bottom:0;}
+
+  /* ---------- Toolkit ---------- */
+  .toolkit{padding:72px 0;}
+  .skillgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); margin-top:32px;}
+  .skillcard{background:var(--bg); padding:22px;}
+  .skillcard .f{font-family:var(--mono); color:var(--amber); font-size:12px; margin-bottom:10px;}
+  .skillcard h3{font-size:16px;}
+  .skillcard p{color:var(--muted); font-size:13.5px; margin:8px 0 0;}
+
+  /* ---------- Projects ---------- */
+  .projects{padding:72px 0;}
+  .projgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); margin-top:32px;}
+  .projcard{background:var(--bg); padding:24px; display:flex; flex-direction:column; gap:10px;}
+  .projcard .domain{font-family:var(--mono); font-size:11px; color:var(--green); text-transform:uppercase; letter-spacing:.04em;}
+  .projcard h3{font-size:16px; line-height:1.3;}
+  .projcard p{color:var(--muted); font-size:13.5px; flex:1; margin:0;}
+  .projcard .repolink{font-family:var(--mono); font-size:12.5px; text-decoration:none; color:var(--ink); border-top:1px solid var(--grid); padding-top:10px; margin-top:4px;}
+  .projcard .repolink:hover{color:var(--green);}
+
+  /* ---------- Education ---------- */
+  .edu{padding:72px 0;}
+  .edurow{display:grid; grid-template-columns:1fr auto; gap:10px; padding:16px 0; border-top:1px solid var(--grid); font-family:var(--mono); font-size:13.5px;}
+  .edu .edurow:last-child{padding-bottom:0;}
+  .edurow .name{color:var(--ink); font-weight:600;}
+  .edurow .org{color:var(--muted); font-weight:400;}
+  .edurow .when{color:var(--muted); white-space:nowrap;}
+
+  /* ---------- Contact ---------- */
+  .contact{padding:80px 0; border-bottom:none;}
+  .contact h2{font-size:clamp(26px,4vw,36px);}
+  .contact p{color:var(--muted); max-width:50ch; margin:12px 0 28px;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:12px;}
+  footer{
+    text-align:center; padding:26px 24px; font-family:var(--mono); font-size:11.5px; color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="fxbar">
+  <div class="fx-cellref" id="fx-ref">A1</div>
+  <div class="fx-fx">fx</div>
+  <div class="fx-content" id="fx-content">"Nauman Khalid — Business & Data Analyst"</div>
+  <nav class="fx-nav">
+    <a href="#about">about</a>
+    <a href="#experience">experience</a>
+    <a href="#toolkit">toolkit</a>
+    <a href="#projects">projects</a>
+    <a href="#education">education</a>
+    <a href="#contact">contact</a>
+  </nav>
+</div>
+
+<section class="hero" id="hero" data-cell="A1" data-fx="&quot;Nauman Khalid — Business &amp; Data Analyst&quot;">
+  <div class="wrap">
+    <p class="eyebrow">NK.DATA — Portfolio</p>
+    <h1>Nauman Khalid</h1>
+    <p class="role">Business &amp; Data Analyst — Power BI · SQL · Excel · Python</p>
+    <p>I turn messy operational and business data into dashboards, KPI reporting, and stakeholder-ready recommendations — with a track record spanning BI development, audit-style data documentation, and business process improvement.</p>
+    <div class="hero-meta">
+      <span class="tag live">● open to onsite / hybrid</span>
+      <span class="tag">Mississauga, ON</span>
+      <span class="tag">PL-300 in progress</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="https://github.com/naumankhalid75">View GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/naumankhalid-analyst">LinkedIn ↗</a>
+      <a class="btn ghost" href="mailto:nauman.khalid@hotmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about" data-cell="B1" data-fx="&quot;Business and data analyst, Mississauga ON&quot;">
+  <div class="wrap">
+    <span class="cellmark">B1</span>
+    <p class="eyebrow">About</p>
+    <div class="about-grid">
+      <div>
+        <p>I'm a business and data analyst based in the Greater Toronto Area, working at the intersection of stakeholder questions and real operational data. My background runs from geoscience research through to BI dashboard development — collecting, cleaning, and modeling datasets, then turning them into reporting that leadership actually uses to make decisions.</p>
+        <p>Recent work has centered on Power BI dashboard builds, SQL-driven data pipelines, and business process reviews that cut manual reporting effort — plus the audit-ready data documentation and QA habits that come from having worked across enterprise systems like Salesforce and multi-source operational data.</p>
+      </div>
+      <div class="statlist">
+        <div><div class="k">Core stack</div>Power BI · SQL · Excel · Python</div>
+        <div><div class="k">Repos</div>6 public</div>
+        <div><div class="k">Domains</div>BI reporting · audit docs · process improvement</div>
+        <div><div class="k">Based in</div>Mississauga, ON</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experience" data-cell="C1" data-fx="&quot;=EXPERIENCE(2018:2026)&quot;">
+  <div class="wrap">
+    <span class="cellmark">C1</span>
+    <p class="eyebrow">Experience</p>
+    <h2 style="font-size:26px;">Where the data work happened</h2>
+
+    <div class="exprow">
+      <div>
+        <div class="exp-org">World Wireless Solution</div>
+        <div class="exp-role">Senior Analyst / Data Analyst</div>
+        <div class="exp-meta">Toronto, ON (Remote) · Sep 2024 – Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built and maintained Power BI dashboards and KPI reporting across Finance and Operations, tracking 15+ metrics for real-time performance monitoring.</li>
+        <li>Acquired, cleaned, and transformed data from multiple operational systems using SQL and Power Query into audit-ready datasets.</li>
+        <li>Led business process reviews that surfaced reporting gaps and workflow inefficiencies, cutting manual reporting effort by roughly 40%.</li>
+        <li>Automated recurring Excel reporting with macros and Power Automate, and partnered with cross-functional stakeholders to translate business needs into standardized reporting frameworks.</li>
+      </ul>
+    </div>
+
+    <div class="exprow">
+      <div>
+        <div class="exp-org">DigiPix Inc.</div>
+        <div class="exp-role">Data Analyst</div>
+        <div class="exp-meta">Ajax, ON (Hybrid) · Apr 2024 – Dec 2024</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Designed ad hoc and scheduled Power BI and Tableau dashboards for marketing and operations teams, scoping requirements directly with department heads.</li>
+        <li>Cleaned and validated multi-source data with Excel pivot tables, XLOOKUP, and conditional logic ahead of stakeholder reporting.</li>
+        <li>Developed cross-department data standardization processes that reduced reconciliation time and improved reporting consistency.</li>
+      </ul>
+    </div>
+
+    <div class="exprow">
+      <div>
+        <div class="exp-org">Pakistan Petroleum Limited</div>
+        <div class="exp-role">Geological Data Analyst</div>
+        <div class="exp-meta">2018 – 2023</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Analyzed large operational datasets to support technical and business decision-making, preparing reports and visual summaries for leadership.</li>
+        <li>Ran data validation and QA across complex, multi-source datasets to keep reporting accurate and consistent.</li>
+        <li>Documented standard operating procedures and reporting methodologies for multidisciplinary teams.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="toolkit" id="toolkit" data-cell="D1" data-fx="&quot;=SKILLSET(analyst)&quot;">
+  <div class="wrap">
+    <span class="cellmark">D1</span>
+    <p class="eyebrow">Toolkit</p>
+    <h2 style="font-size:26px;">The tools I reach for most</h2>
+    <div class="skillgrid">
+      <div class="skillcard">
+        <div class="f">=SKILL(1)</div>
+        <h3>Power BI &amp; DAX</h3>
+        <p>Dashboard development, KPI reporting, Power Query, and relational data modeling.</p>
+      </div>
+      <div class="skillcard">
+        <div class="f">=SKILL(2)</div>
+        <h3>SQL</h3>
+        <p>Querying, cleaning, and shaping relational data into audit-ready, analysis-ready datasets.</p>
+      </div>
+      <div class="skillcard">
+        <div class="f">=SKILL(3)</div>
+        <h3>Python</h3>
+        <p>Pandas and NumPy for data cleaning, transformation, and predictive modeling.</p>
+      </div>
+      <div class="skillcard">
+        <div class="f">=SKILL(4)</div>
+        <h3>Excel &amp; Automation</h3>
+        <p>Advanced Excel, Power Automate, and PowerApps for recurring reporting workflows.</p>
+      </div>
+      <div class="skillcard">
+        <div class="f">=SKILL(5)</div>
+        <h3>Enterprise systems</h3>
+        <p>Salesforce reporting, Jira/Confluence, and business requirements documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects" data-cell="E1" data-fx="&quot;PROJECTS.csv, 6 rows&quot;">
+  <div class="wrap">
+    <span class="cellmark">E1</span>
+    <p class="eyebrow">Projects</p>
+    <h2 style="font-size:26px;">Six datasets, six real questions</h2>
+    <div class="projgrid">
+      <div class="projcard">
+        <div class="domain">Retail</div>
+        <h3>Superstore profit and sales analytics</h3>
+        <p>Analyzed a superstore's transaction data to surface which products, regions, and segments actually drive profit versus revenue alone.</p>
+        <a class="repolink" href="https://github.com/naumankhalid75/Superstore-Project">Repo ↗</a>
+      </div>
+      <div class="projcard">
+        <div class="domain">Real estate · ML</div>
+        <h3>Ontario house price prediction</h3>
+        <p>Built a price-prediction model over 30,000+ Canadian house listings using price, city, province, bedrooms, bathrooms, and median income as features.</p>
+        <a class="repolink" href="https://github.com/naumankhalid75/Ontario-House-Prices-Prediction-Project">Repo ↗</a>
+      </div>
+      <div class="projcard">
+        <div class="domain">Healthcare</div>
+        <h3>Healthcare data analysis</h3>
+        <p>Explored 55,500 synthetic patient records — age, condition, test results, and provider — to find patterns worth flagging to a healthcare team.</p>
+        <a class="repolink" href="https://github.com/naumankhalid75/Healthcare-Analysis">Repo ↗</a>
+      </div>
+      <div class="projcard">
+        <div class="domain">Market research</div>
+        <h3>AI tools market acceptability analysis</h3>
+        <p>Compared adoption and sentiment across leading AI chatbots — ChatGPT, Copilot, Gemini, Perplexity, Claude, and smaller players — to map where the market is heading.</p>
+        <a class="repolink" href="https://github.com/naumankhalid75/Analysis-of-Leading-AI-Tools-focusing-on-Market-Acceptability-and-Performance">Repo ↗</a>
+      </div>
+      <div class="projcard">
+        <div class="domain">B2B</div>
+        <h3>Client search project for business</h3>
+        <p>Built a targeting dataset across 300 companies in the UK, Ireland, and Norway to identify prospects with an active need for IT and data services.</p>
+        <a class="repolink" href="https://github.com/naumankhalid75/Client-Search-Project-for-Business">Repo ↗</a>
+      </div>
+      <div class="projcard">
+        <div class="domain">Industry EDA</div>
+        <h3>Exploratory analysis of Australian industries</h3>
+        <p>Examined manufacturing-sector data across employment, wages, and sales to compare performance across industries.</p>
+        <a class="repolink" href="https://github.com/naumankhalid75/Exploratory-Data-Analysis-of-Australian-Industries">Repo ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="edu" id="education" data-cell="F1" data-fx="&quot;=EDUCATION() · 2 degrees&quot;">
+  <div class="wrap">
+    <span class="cellmark">F1</span>
+    <p class="eyebrow">Education &amp; Certifications</p>
+    <div class="edurow">
+      <div><span class="name">Post-Graduate Diploma, Data Analytics</span> — <span class="org">Toronto School of Management</span></div>
+      <div class="when">2023 – 2024</div>
+    </div>
+    <div class="edurow">
+      <div><span class="name">Master of Science, Geoscience</span> — <span class="org">University of Calgary</span></div>
+      <div class="when">2016 – 2018</div>
+    </div>
+    <div class="edurow">
+      <div><span class="name">Microsoft Power BI (PL-300)</span> — <span class="org">certification in progress</span></div>
+      <div class="when">pursuing</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-cell="G1" data-fx="&quot;mailto:nauman.khalid@hotmail.com&quot;">
+  <div class="wrap">
+    <span class="cellmark">G1</span>
+    <p class="eyebrow">Let's connect</p>
+    <h2>Open to Business Analyst and Data Analyst roles across Canada.</h2>
+    <p>Onsite, hybrid, or remote — happy to talk through a role, a dataset, or a dashboard that needs building.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:nauman.khalid@hotmail.com">Email nauman.khalid@hotmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/naumankhalid-analyst">LinkedIn — in/naumankhalid-analyst</a>
+      <a class="btn ghost" href="https://github.com/naumankhalid75">GitHub — github.com/naumankhalid75</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Nauman Khalid · Mississauga, ON · built with SQL, Power BI, and a lot of pivot tables</footer>
+
+<script>
+  (function(){
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-cell]'));
+    var ref = document.getElementById('fx-ref');
+    var content = document.getElementById('fx-content');
+    if(!('IntersectionObserver' in window)){ return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          ref.textContent = e.target.getAttribute('data-cell');
+          content.textContent = e.target.getAttribute('data-fx');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  })();
+</script>
+
+</body>
+</html>
